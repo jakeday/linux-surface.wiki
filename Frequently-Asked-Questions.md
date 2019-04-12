@@ -45,4 +45,4 @@ The replacement isn't done on kernel level, it's just a configuration. It's thes
 
 ```ln -sfb /lib/systemd/system/hibernate.target /etc/systemd/system/suspend.target && sudo ln -sfb /lib/systemd/system/systemd-hibernate.service /etc/systemd/system/systemd-suspend.service```
 
-It backs up the files /lib/systemd/system/hibernate.target and /lib/systemd/system/systemd-hibernate.service and replaces them with symlinks to the files handling suspend. You just need to restore the original files.
+It backs up the files /lib/systemd/system/hibernate.target and /lib/systemd/system/systemd-hibernate.service and replaces them with symlinks to the files handling suspend. The backups have the same names, but ending with ~. You just need to restore the original files.
