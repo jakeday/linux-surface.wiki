@@ -8,6 +8,12 @@ It's needed to get the stylus to rotate together with the screen.
 
 They're useful as a starting point to customize your device. If you don't plan to use them, they can be safely deleted.
 
+# Boot issues
+
+### Why can't I boot my newly installed kernel?
+
+Most often that's because of secure boot. To make your kernel work with secure boot, follow the [signing instructions](https://github.com/jakeday/linux-surface/blob/master/SIGNING.md) (or disable it at your own risk). You can try to temporarily disable secure boot to check if it's really the issue.
+
 # Suspend and hibernate issues
 
 ### I don't have touch and wifi after resuming from suspend/hibernate.
