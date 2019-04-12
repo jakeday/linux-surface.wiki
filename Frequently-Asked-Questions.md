@@ -12,7 +12,7 @@ They're useful as a starting point to customize your device. If you don't plan t
 
 ### Why can't I boot my newly installed kernel?
 
-Most often that's because of secure boot. To make your kernel work with secure boot, follow the [signing instructions](https://github.com/jakeday/linux-surface/blob/master/SIGNING.md) (or disable it at your own risk). You can try to temporarily disable secure boot to check if it's really the issue.
+Most often that's because of secure boot. Try disabling it to verify that's really the issue. After that, to make your kernel work with secure boot, follow the [signing instructions](https://github.com/jakeday/linux-surface/blob/master/SIGNING.md) (or just leave it disabled at your own risk).
 
 # Suspend and hibernate issues
 
