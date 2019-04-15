@@ -55,6 +55,10 @@ It backs up the files /lib/systemd/system/hibernate.target and /lib/systemd/syst
 
 # Package Issues
 
-## I can't install package "x" because the kernel is "incompatible"
+## Package "x" does not work / kernel module does not load
 
 Does this package contain a pre-built kernel module (e.g. virtualbox, nvidia-driver)? If so, you need to install the respective dkms version of the package. Reason: Kernel modules have to be compiled for the specific kernel you're using. Distributions usually assume you're using their kernel package, and as such provide a pre-built module for you, ready to go. This means that this specific package is incompatible with this kernel, however, distributions usually provide a "dkms" (Dynamic Kernel Module Support) version of the package, which compiles (at least parts) of the kernel module, so that it can be used in any arbitrary kernel, such as this one here. Drawbacks are a slightly longer time to install the module and upgrade the kernel.
+
+## I can't install package "x" because the kernel is "incompatible"
+
+If a message like this appears when installing a package containing a dkms kernel-module (e.g. virtualbox), you may need to either use an updated version of the package or an older kernel (e.g. the LTS kernel). At this repo, we try to provide the latest stable kernel and the current long-term-support (LTS) kernel. Distributions such as Ubuntu or Debian usually stick to major kernel versions (e.g. 4.18) and package versions for some time due to stability concerns. This means that a kernel module that e.g. works with a 4.18 kernel may not work with a 5.0 kernel.
