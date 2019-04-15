@@ -52,3 +52,9 @@ The replacement isn't done on kernel level, it's just a configuration. It's thes
 ```ln -sfb /lib/systemd/system/hibernate.target /etc/systemd/system/suspend.target && sudo ln -sfb /lib/systemd/system/systemd-hibernate.service /etc/systemd/system/systemd-suspend.service```
 
 It backs up the files /lib/systemd/system/hibernate.target and /lib/systemd/system/systemd-hibernate.service and replaces them with symlinks to the files handling suspend. The backups have the same names, but ending with ~. You just need to restore the original files.
+
+# Package Issues
+
+## I can't install package "x" because the kernel is "incompatible"
+
+Does this package contain a pre-built kernel module (e.g. virtualbox, nvidia-driver)? If so, you need to install the respective dkms version of the package. Reason: Kernel modules have to be compiled for the specific kernel you're using. Distributions usually assume you're using their kernel package, and as such provide a pre-built module for you, ready to go. This means that this specific package is incompatible with this kernel, however, distributions usually provide a "dkms" (Dynamic Kernel Module Support) version of the package, which compiles (at least parts) of the kernel module, so that it can be used in any arbitrary kernel, such as this one here. Drawbacks are a slightly longer time to install the module and upgrade the kernel.
