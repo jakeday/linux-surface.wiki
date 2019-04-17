@@ -55,9 +55,13 @@ It backs up the files /lib/systemd/system/hibernate.target and /lib/systemd/syst
 
 # Package Issues
 
-## Package "x" does not work / kernel module does not load
+## Package "x" does not work / kernel module does not load (e.g. nvidia)
 
 Does this package contain a pre-built kernel module (e.g. virtualbox, nvidia-driver)? If so, you need to install the respective dkms version of the package. Reason: Kernel modules have to be compiled for the specific kernel you're using. Distributions usually assume you're using their kernel package, and as such provide a pre-built module for you, ready to go. This means that this specific package is incompatible with this kernel, however, distributions usually provide a "dkms" (Dynamic Kernel Module Support) version of the package, which compiles (at least parts) of the kernel module, so that it can be used in any arbitrary kernel, such as this one here. Drawbacks are a slightly longer time to install the module and upgrade the kernel.
+
+For the nvidia graphics driver on Ubuntu, you may want to read through [this comment](https://github.com/jakeday/linux-surface/issues/435#issue-422833291).
+The gist is: Install the driver either from the command-line or before installing the custom kernel.
+
 
 ## I can't install package "x" because the kernel is "incompatible"
 
