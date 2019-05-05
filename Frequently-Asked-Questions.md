@@ -51,7 +51,52 @@ The replacement isn't done on kernel level, it's just a configuration. It's thes
 
 ```ln -sfb /lib/systemd/system/hibernate.target /etc/systemd/system/suspend.target && sudo ln -sfb /lib/systemd/system/systemd-hibernate.service /etc/systemd/system/systemd-suspend.service```
 
-It backs up the files /lib/systemd/system/hibernate.target and /lib/systemd/system/systemd-hibernate.service and replaces them with symlinks to the files handling suspend. The backups have the same names, but ending with ~. You just need to restore the original files.
+It backs up the files /lib/systemd/system/suspend.target and /lib/systemd/system/systemd-suspend.service and replaces them with symlinks to the files handling hibernate. The backups have the same names, but ending with ~. You just need to restore the original files.
+
+In case you don't have backups, here are the contents of the files on systemd version 241
+
+/lib/systemd/system/suspend.target:
+```
+#  SPDX-License-Identifier: LGPL-2.1+
+#
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it
+#  under the terms of the GNU Lesser General Public License as published by
+#  the Free Software Foundation; either version 2.1 of the License, or
+#  (at your option) any later version.
+
+[Unit]
+Description=Suspend
+Documentation=man:systemd.special(7)
+DefaultDependencies=no
+Requires=systemd-suspend.service
+After=systemd-suspend.service
+StopWhenUnneeded=yes
+```
+
+/lib/systemd/system/systemd-suspend.service:
+```
+#  SPDX-License-Identifier: LGPL-2.1+
+#
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it
+#  under the terms of the GNU Lesser General Public License as published by
+#  the Free Software Foundation; either version 2.1 of the License, or
+#  (at your option) any later version.
+
+[Unit]
+Description=Suspend
+Documentation=man:systemd-suspend.service(8)
+DefaultDependencies=no
+Requires=sleep.target
+After=sleep.target
+
+[Service]
+Type=oneshot
+ExecStart=/lib/systemd/systemd-sleep suspend
+```
 
 # Package Issues
 
