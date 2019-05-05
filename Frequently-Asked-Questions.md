@@ -51,52 +51,9 @@ The replacement isn't done on kernel level, it's just a configuration. It's thes
 
 ```ln -sfb /lib/systemd/system/hibernate.target /etc/systemd/system/suspend.target && sudo ln -sfb /lib/systemd/system/systemd-hibernate.service /etc/systemd/system/systemd-suspend.service```
 
-It backs up the files /lib/systemd/system/suspend.target and /lib/systemd/system/systemd-suspend.service and replaces them with symlinks to the files handling hibernate. The backups have the same names, but ending with ~. You just need to restore the original files.
+Normally, systemd uses the files suspend.target and systemd-suspend.service in /lib/systemd/system/ to suspend/hibernate. But if such files are present in /etc/systemd/system/ the files in /etc take priority. So the command makes symlinks to the hibernate files, with names that the suspend files should have, and places them in /etc/systemd/system/. Removing the links should make the system use the original files:
 
-In case you don't have backups, here are the contents of the files on systemd version 241
-
-/lib/systemd/system/suspend.target:
-```
-#  SPDX-License-Identifier: LGPL-2.1+
-#
-#  This file is part of systemd.
-#
-#  systemd is free software; you can redistribute it and/or modify it
-#  under the terms of the GNU Lesser General Public License as published by
-#  the Free Software Foundation; either version 2.1 of the License, or
-#  (at your option) any later version.
-
-[Unit]
-Description=Suspend
-Documentation=man:systemd.special(7)
-DefaultDependencies=no
-Requires=systemd-suspend.service
-After=systemd-suspend.service
-StopWhenUnneeded=yes
-```
-
-/lib/systemd/system/systemd-suspend.service:
-```
-#  SPDX-License-Identifier: LGPL-2.1+
-#
-#  This file is part of systemd.
-#
-#  systemd is free software; you can redistribute it and/or modify it
-#  under the terms of the GNU Lesser General Public License as published by
-#  the Free Software Foundation; either version 2.1 of the License, or
-#  (at your option) any later version.
-
-[Unit]
-Description=Suspend
-Documentation=man:systemd-suspend.service(8)
-DefaultDependencies=no
-Requires=sleep.target
-After=sleep.target
-
-[Service]
-Type=oneshot
-ExecStart=/lib/systemd/systemd-sleep suspend
-```
+```rm /etc/systemd/system/suspend.target && /etc/systemd/system/systemd-suspend.service```
 
 # Package Issues
 
