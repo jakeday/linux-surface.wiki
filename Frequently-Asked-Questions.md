@@ -53,7 +53,7 @@ The replacement isn't done on kernel level, it's just a configuration. It's thes
 
 Normally, systemd uses the files suspend.target and systemd-suspend.service in /lib/systemd/system/ to suspend/hibernate. But if such files are present in /etc/systemd/system/ the files in /etc take priority. So the command makes symlinks to the hibernate files, with names that the suspend files should have, and places them in /etc/systemd/system/. Removing the links should make the system use the original files:
 
-```rm /etc/systemd/system/suspend.target && /etc/systemd/system/systemd-suspend.service```
+```sudo rm /etc/systemd/system/suspend.target /etc/systemd/system/systemd-suspend.service```
 
 # Package Issues
 
