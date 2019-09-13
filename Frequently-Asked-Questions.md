@@ -68,3 +68,10 @@ The gist is: Install the driver either from the command-line or before installin
 ## I can't install package "x" because the kernel is "incompatible"
 
 If a message like this appears when installing a package containing a dkms kernel-module (e.g. virtualbox), you may need to either use an updated version of the package or an older kernel (e.g. the LTS kernel). At this repo, we try to provide the latest stable kernel and the current long-term-support (LTS) kernel. Distributions such as Ubuntu or Debian usually stick to major kernel versions (e.g. 4.18) and package versions for some time due to stability concerns. This means that a kernel module that e.g. works with a 4.18 kernel may not work with a 5.0 kernel.
+
+# General Issues
+
+## A strange hardware problem popped up out of nowhere (for example, some device stopped working or became buggy). Sometimes these tricks may help:
+
+* You can try to reset the device from UEFI. Restart your device and hold volume up when it starts booting up. This will send you to the UEFI firmware settings. There you can disable the device. Restart. Go to UEFI again and re-enable the device.
+* You can try to reset UEFI itself, as shown in this guide: https://answers.microsoft.com/en-us/surface/forum/surfpro4-surfupdate/surface-pro-4-stuck-in-uefi-loop-cant-change/803bed4e-1dd2-4622-ba54-155d51f8b8f9 
