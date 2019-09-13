@@ -71,6 +71,10 @@ If a message like this appears when installing a package containing a dkms kerne
 
 # General Issues
 
+### Can I update the firmware if I don't have Windows?
+
+Yes, see https://github.com/StollD/linux-surface-firmware
+
 ### A strange hardware problem popped up out of nowhere (for example, some device stopped working or became buggy). Sometimes these tricks may help:
 
 * You can try to reset the device from UEFI. Restart your device and hold volume up when it starts booting up. This will send you to the UEFI firmware settings. There you can disable the device. Restart. Go to UEFI again and re-enable the device.
