@@ -77,6 +77,6 @@ Yes, see https://github.com/StollD/linux-surface-firmware
 
 ### A strange hardware problem popped up out of nowhere (for example, some device stopped working or became buggy). Sometimes these tricks may help:
 
-* You can try to reset the device from UEFI. Restart your device and hold volume up when it starts booting up. This will send you to the UEFI firmware settings. There you can disable the device. Restart. Go to UEFI again and re-enable the device.
+* You can try to reset the non-working device (like Wi-Fi) from UEFI. Restart your Surface and hold volume up when it starts booting up. This will send you to the UEFI firmware settings. There you can disable the device. Restart the SUrface to save changes, then go to UEFI again and re-enable the device.
 * You can try to reset UEFI itself, as shown in this guide: https://answers.microsoft.com/en-us/surface/forum/surfpro4-surfupdate/surface-pro-4-stuck-in-uefi-loop-cant-change/803bed4e-1dd2-4622-ba54-155d51f8b8f9 
 * You can also try to update firmware.
