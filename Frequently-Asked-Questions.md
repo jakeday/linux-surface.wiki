@@ -27,7 +27,7 @@ Note: While in most cases the sleep script fixes the problems, some people have 
 
 What can wake up your surface is controlled by the files `/sys/.../power/wakeup`, where the part of the path in `...` depends on the device. You can find all possible wakeup files with the command `find /sys -name wakeup -printf '%p ' -exec cat {} \;` If you have problems with surface waking up on its own, try disablign all wakeup sources other than lid and power button as follows:
 
-For SB1, make file in `/etc/systemd/system/wakeup.service` with the script below, and then run `sudo service wakeup enable`. It disables all wakeup sources except rtc, power button and lid. On SB1, the lid wakeup file is in `/sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0D:00/power/wakeup`, and for the power button - in `/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00`.
+For SB1, make file in `/etc/systemd/system/wakeup.service` with the script below, and then run `sudo systemctl enable wakeup.service`. It disables all wakeup sources except rtc, power button and lid. On SB1, the lid wakeup file is in `/sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0D:00/power/wakeup`, and for the power button - in `/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00`.
 
 For other devices, it's possible that the power button and lid have different sysfs nodes. In that case you may need to edit the part `grep -vE "(pnp0/00:03|PNP0C0D:00|MSHW0040:00)");`. Look at /proc/bus/input/devices to find the appropriate /sys/.../wakeup files for each device.
 
