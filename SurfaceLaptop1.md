@@ -5,18 +5,18 @@
 | Keyboard (and backlight) |  works | works | works |
 | Touchpad |  works | works | works |
 | 2D/3D Acceleration |  untested | untested | untested |
-| Touchscreen |  works | works | works |
+| Touchscreen |  works | works | don't work |
 | Pen | untested | untested | untested |
 | WiFi |  works | works | works |
 | Bluetooth |  works | works | works |
 | Speakers |  works | works | works |
 | Power Button |  works | works | works |
 | Volume Buttons |  works | works | works |
-| Cameras |  untested | untested | untested |
-| Hibernate | works | works (no wifi after hibernate) | works (one time) |
+| Cameras |  untested | untested | don't work |
+| Hibernate | works | works (no wifi after hibernate) | works (no wifi after second hibernate) |
 | Sensors (accelerometer, gyroscope, ambient light sensor) |  untested | untested | untested |
 | Battery Readings |  works | works | works |
 | DisplayPort |  works | works | works |
 | USB |  works | works | works |
-| USB Dock | don't work | don't work | untested |
+| USB Dock | don't work | don't work | don't work |
 
