@@ -14,6 +14,7 @@
 | Volume Buttons |  works | works | works |
 | Cameras |  untested | untested | don't work |
 | Hibernate | works | works (no wifi after hibernate) | works (no wifi after second hibernate) |
+| replace Suspend with Hibernate | untested | untested | don't work |
 | Sensors (accelerometer, gyroscope, ambient light sensor) |  untested | untested | untested |
 | Battery Readings |  works | works | works |
 | DisplayPort |  works | works | works |
