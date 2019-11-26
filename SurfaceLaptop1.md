@@ -7,7 +7,7 @@
 | 2D/3D Acceleration |  untested | untested | untested |
 | Touchscreen |  works | works | don't work |
 | Pen | untested | untested | untested |
-| WiFi |  works | works | works |
+| WiFi |  works (see Hibernate)| works (see Hibernate)| works (see Hibernate)|
 | Bluetooth |  works | works | works |
 | Speakers |  works | works | works |
 | Power Button |  works | works | works |
