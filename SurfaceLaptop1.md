@@ -1,6 +1,6 @@
 ### Surface Laptop
 
-| component | jakeday/5.1 | qzed/v5.3.8-1 | qzed/5.3.10-1 | 
+| component | [jakeday/5.1.15-1](https://github.com/jakeday/linux-surface/releases/tag/5.1.15-1) | [qzed/v5.3.8-1](https://github.com/qzed/linux-surface/releases/tag/v5.3.8-1) | [qzed/5.3.10-1](https://github.com/qzed/linux-surface/releases/tag/v5.3.10-1) | 
 |:---------:|:-----------:|:-------------:|:-------------:|
 | Keyboard (and backlight) |  works | works | works |
 | Touchpad |  works | works | works |
