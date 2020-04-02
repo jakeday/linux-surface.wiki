@@ -1,3 +1,5 @@
 ### Surface Pro 4
 
-Under Construction see [Surface Laptop 1](https://github.com/jakeday/linux-surface/wiki/SurfaceLaptop1).
+Additional information [in the article](https://habr.com/en/post/494210/) (in Russian).
+
+![Microsoft Surface Pro 4 + Ubuntu](https://hsto.org/webt/ei/ou/jr/eioujrinheqzrn5hjeknh_sn_lu.jpeg)
